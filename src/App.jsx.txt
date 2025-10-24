@@ -1,0 +1,54 @@
+import React, { useState } from "react";
+
+function App() {
+  const [input, setInput] = useState("");
+  const [output, setOutput] = useState("");
+
+  const handleGenerate = async () => {
+    const res = await fetch("/api/generate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt: input }),
+    });
+    const data = await res.json();
+    setOutput(data.result);
+  };
+
+  return (
+    <div style={{ fontFamily: "sans-serif", padding: "2rem" }}>
+      <h1>🧠 InfluAI – Magyar AI Szövegsegéd</h1>
+      <p>Írj be egy témát, és generálunk neked posztötletet!</p>
+
+      <textarea
+        rows="4"
+        placeholder="Pl: egy új cipőmárka promóciója..."
+        value={input}
+        onChange={(e) => setInput(e.target.value)}
+        style={{ width: "100%", marginTop: "1rem" }}
+      />
+
+      <button
+        onClick={handleGenerate}
+        style={{
+          marginTop: "1rem",
+          padding: "0.7rem 1.2rem",
+          background: "black",
+          color: "white",
+          border: "none",
+          cursor: "pointer",
+        }}
+      >
+        Generálás
+      </button>
+
+      {output && (
+        <div style={{ marginTop: "2rem", background: "#f3f3f3", padding: "1rem" }}>
+          <h3>✨ Generált szöveg:</h3>
+          <p>{output}</p>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default App;
